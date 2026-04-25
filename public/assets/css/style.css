@@ -1,0 +1,758 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif; /* أو أي خط تفضله */
+
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* توزيع العناصر على الأطراف */
+    padding: 1.5rem 7%;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1); /* ظل خفيف أسفل الهيدر */
+    position: fixed; /* لتثبيت الهيدر في الأعلى عند التمرير */
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px); /* تمويه ما تحت الهيدر */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.header .icons {
+    display: flex;
+    align-items: center;
+}
+
+.header .icons a,
+.header .icons div {
+    font-size: 1.4rem;        /* توحيد الحجم */
+    margin-right: 1.5rem;     /* مسافة ثابتة بينها */
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    text-decoration: none;    /* لإزالة الخط تحت الروابط */
+}
+
+/* تأثير عند تمرير الماوس */
+.header .icons a:hover,
+.header .icons div:hover {
+    color: #0ea5e9;           /* تغيير اللون للأزرق عند التأشير */
+    transform: scale(1.1);    /* تكبير بسيط جداً للحركة */
+}
+
+/* إخفاء أيقونة المنيو في الشاشات الكبيرة وإظهارها فقط في الموبايل */
+#menu-btn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #menu-btn {
+        display: inline-block;
+    }
+    .navbar {
+        /* هنا تضع كود إخفاء المنيو في الموبايل ليظهر عند الضغط */
+    }
+}
+/* تنسيق الشعار (اللوجو) */
+.header .logo img {
+    height: 6rem; /* تحكم في حجم الصورة من هنا */
+}
+
+/* تنسيق قائمة الروابط */
+.header .navbar a {
+    margin: 0 1rem;
+    font-size: 1.1rem;
+    color: #333;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.header .navbar a:hover {
+    color: #00d2ff80; /* تغيير اللون عند مرور الماوس */
+    border-bottom: 0.1rem solid #00d2ff80;
+    padding-bottom: 0.5rem;
+}
+
+.icons {
+    display: flex;          /* هذا يضمن الترتيب الأفقي */
+    align-items: center;    /* لضمان أنهم على خط واحد عمودياً */
+    gap: 1.4rem;            /* مسافة (رواق) ثابتة بين كل أيقونة والثانية */
+}
+
+/* تأكد أن الرابط يأخذ نفس تنسيق الأيقونات الأخرى */
+.icons a, .icons div {
+    font-size: 2.2rem;
+    color: #333;
+    text-decoration: none;  /* مهم جداً للرابط */
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #00d2ff;
+    transform: translateY(-3px);
+}
+/* تنسيق الأيقونات */
+.header .icons div {
+    color: #333;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-left: 1.5rem;
+    transition: 0.3s;
+}
+
+.login-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); /* تمويه الخلفية */
+    display: none; /* مخفية افتراضياً */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeInDown 0.4s ease; /* حركة دخول ناعمة */
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; left: 20px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-title { font-size: 1.8rem; color: #333; margin-bottom: 10px; }
+.modal-title i { color: #00d2ff; }
+.modal-subtitle { color: #777; margin-bottom: 30px; font-size: 0.9rem; }
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group i {
+    position: absolute;
+    right: 15px; top: 50%;
+    transform: translateY(-50%);
+    color: #00d2ff;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fdfdfd;
+    font-size: 1rem;
+    direction: rtl;
+}
+
+.modal-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+}
+
+.modal-footer { margin-top: 20px; font-size: 0.85rem; color: #666; }
+.modal-footer a { color: #00d2ff; text-decoration: none; margin: 0 5px; }
+
+.header .icons div:hover {
+    color: #00d2ff80;
+}
+
+/* تنسيق مربع البحث (مخفي افتراضياً ويظهر عند النقر بالـ JS لاحقاً) */
+.header .search-form {
+    position: absolute;
+    top: 115%; right: 7%;
+    background: #fff;
+    width: 30rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    transform: scaleY(0); /* إخفاء */
+    transform-origin: top;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+}
+
+.header .search-form input {
+    height: 100%;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: none;
+}
+
+#container {
+    padding-top: 120px; /* هذه القيمة تعطي مساحة كافية تحت الهيدر */
+    padding-bottom: 50px;
+    padding-left: 7%;
+    padding-right: 7%;
+    background-color: #fdfdfd; /* لون خلفية بسيط ليفصل الأقسام */
+}
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+.hero-section {
+    height: 80vh;
+    /* خلفية تقنية ثابتة تحت الكاروزل */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* الصندوق الزجاجي الضبابي (Glassmorphism) */
+.glass-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px); /* هذا هو سر شكل موقع غايتك */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 60px 40px;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 750px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.sub-title {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* تنسيق الأزرار مثل الصورة التي أعجبتك */
+.btn-check {
+    background-color: #2d6a4f; /* اللون الأخضر الغامق */
+    color: white;
+    padding: 12px 35px;
+    border-radius: 10px;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-check:hover {
+    background-color: #1b4332;
+    color: white;
+}
+
+.btn-outline-custom {
+    border: 1px solid white;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-outline-custom:hover {
+    background: white;
+    color: #2d6a4f;
+}
+
+
+
+
+
+.sub-text {
+    margin-top: 15px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.features {
+    padding: 50px 7%;
+    background: #fff;
+}
+
+.heading {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    padding-bottom: 3rem;
+}
+
+.heading span {
+    color: #00d2ff;
+}
+
+.features .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 2rem;
+}
+
+.features .box-container .box {
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 0.1rem solid rgba(0,0,0,0.1);
+    border-radius: 15px;
+    transition: 0.3s linear;
+}
+
+.features .box-container .box:hover {
+    background: #f9f9f9;
+    border-color: #00d2ff;
+    transform: translateY(-10px); /* حركة خفيفة للأعلى */
+}
+
+.features .box-container .box i {
+    font-size: 4rem;
+    color: #00d2ff;
+    margin-bottom: 1.5rem;
+}
+
+.features .box-container .box h3 {
+    font-size: 1.8rem;
+    color: #333;
+    padding: 1rem 0;
+}
+
+.features .box-container .box p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+.analysis {
+    padding: 50px 7%;
+    background: #f0f4f8; /* لون خلفية مختلف قليلاً لتمييز منطقة العمل */
+}
+
+.analysis-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.input-area textarea {
+    width: 100%;
+    height: 250px;
+    padding: 20px;
+    border: 2px dashed #00d2ff; /* إطار متقطع يعطي إيحاء بمنطقة رفع */
+    border-radius: 15px;
+    font-size: 1.1rem;
+    resize: none;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.upload-options {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.upload-btn {
+    padding: 8px 15px;
+    background: #eee;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.check-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #9d50bb, #00d2ff);
+    color: #fff;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.check-btn:hover {
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+.results-section {
+    padding: 20px 7%;
+    display: none; /* سنقوم بإظهاره فقط عند انتهاء الفحص عبر الـ JS */
+}
+
+.result-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+.circular-progress {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#00d2ff 0deg, #ededed 0deg); /* هذا سيتغير بالـ JS */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.circular-progress::before {
+    content: "";
+    position: absolute;
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.progress-value {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.analysis-details {
+    max-width: 400px;
+}
+
+.detail-item {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.detail-item i {
+    color: #9d50bb;
+    margin-left: 10px;
+}
+
+.advice-note {
+    background: #fff3cd;
+    padding: 10px;
+    border-right: 5px solid #ffc107;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+/* الحاوية الكبيرة للنتائج */
+.analysis-result-card {
+    background: #fff;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    max-width: 900px; /* ليناظر عرض منطقة الإدخال */
+    direction: rtl; /* لضمان ترتيب الكلام العربي بشكل صحيح */
+}
+
+.result-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    border-right: 5px solid #00d2ff;
+    padding-right: 15px;
+}
+
+/* صندوق النصوص المظللة */
+.highlighted-text-box {
+    line-height: 2.5; /* مسافة بين الأسطر لراحة العين */
+    font-size: 1.2rem;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fdfdfd;
+}
+
+/* التظليل */
+.ai-high {
+    background-color: #ffcccc; /* أحمر */
+    padding: 2px 5px;
+    border-radius: 4px;
+    border-bottom: 2px solid #ff4d4d;
+}
+
+.ai-mid {
+    background-color: #fff3cd; /* أصفر */
+    padding: 2px 5px;
+    border-radius: 4px;
+    border-bottom: 2px solid #ffc107;
+}
+
+/* الإحصائيات في الأسفل */
+.result-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.stat-item {
+    font-size: 1.1rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+}
+
+.stat-item i {
+    margin-left: 10px;
+    color: #00d2ff;
+}
+
+.pricing {
+    background: #fdfdfd;
+    margin: 2rem;
+}
+
+.pricing .box-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.pricing .box-container .box {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.1);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    width: 32rem;
+    transition: 0.3s;
+    position: relative;
+}
+
+.pricing .box-container .box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+}
+
+/* تمييز الباقة النشطة */
+.pricing .box-container .box.active {
+    border: 2px solid #00d2ff;
+    transform: scale(1.05);
+}
+
+.pricing .box-container .box.active .label {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    color: #fff;
+    padding: .5rem 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+}
+
+.pricing .box-container .box h3 {
+    font-size: 2.2rem;
+    color: #333;
+}
+
+.pricing .box-container .box .price {
+    font-size: 4rem;
+    color: #333;
+    padding: 1.5rem 0;
+}
+
+.pricing .box-container .box .price span {
+    font-size: 2rem;
+}
+
+.pricing .box-container .box ul {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.pricing .box-container .box ul li {
+    font-size: 1.2rem;
+    color: #666;
+    padding: 1rem 0;
+}
+
+.pricing .box-container .box ul li i {
+    color: #00d2ff;
+    margin-left: 10px;
+}
+
+.pricing .box-container .box ul li i.fa-times {
+    color: #ff4d4d;
+}
+
+.btn-plan {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 1rem 3rem;
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.box.active .btn-plan {
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    color: #fff;
+}
+
+.footer-clean {
+    position: relative;
+    /* خلفية بتدرج لوني خفيف جداً بين الأزرق والبنفسجي الباهت */
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.05) 0%, rgba(157, 80, 187, 0.05) 100%);
+    padding: 80px 0 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px); /* تأثير التمويه الزجاجي */
+    overflow: hidden;
+}
+
+/* إضافة دوائر ضوئية خفيفة في الخلفية لتعطي شكل ملفت */
+.footer-clean::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(0, 210, 255, 0.1);
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.footer-clean .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 7%;
+}
+
+/* جعل الروابط تبدو كأنها عائمة */
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(0, 210, 255, 0.1); /* خلفية شفافة عند الهوفر */
+    color: #00d2ff;
+}
+
+.social-minimal {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.social-link {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.03); /* خلفية خفيفة جداً */
+    color: #555;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* حركة مرنة */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* تأثير عند التمرير بالماوس */
+.social-link:hover {
+    background: #fff;
+    color: #00d2ff;
+    transform: translateY(-5px); /* ترتفع للأعلى قليلاً */
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.15);
+    border-color: #00d2ff;
+}
+
+/* لون مخصص للواتساب عند الهوفر */
+.social-link:hover .fa-whatsapp {
+    color: #25D366;
+}
+
+/* تحسين شكل الحقوق في الأسفل */
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+}
+
+.footer-bottom span {
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* جعل اسمك ملوناً بتدرج */
+    font-weight: bold;
+}
+
+.footer-logo-text {
+    font-size: 2rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* مسافة بين الأيقونة والنص */
+    margin-bottom: 15px;
+}
+
+.footer-logo-text i {
+    background: linear-gradient(45deg, #00d2ff, #9d50bb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* تجعل الأيقونة ملونة بنفس تدرج الموقع */
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 5px rgba(0, 210, 255, 0.3)); /* ظل خفيف خلف الأيقونة */
+}
